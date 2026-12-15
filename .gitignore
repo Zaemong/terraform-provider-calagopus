@@ -1,0 +1,15 @@
+# Build output
+/terraform-provider-calagopus
+/dist/
+
+# Terraform files from trying examples
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+
+# Credentials for the throwaway test panel
+/testenv/.env
+
+# Local notes for Claude Code
+/CLAUDE.md

@@ -1,0 +1,53 @@
+{
+  "_comment": "A small Pterodactyl egg for the acceptance tests.",
+  "meta": {
+    "version": "PTDL_v2",
+    "update_url": null
+  },
+  "exported_at": "2026-12-13T00:00:00+00:00",
+  "name": "Terraform Test",
+  "author": "tf@example.com",
+  "description": "Prints a line and sleeps longer.",
+  "features": null,
+  "docker_images": {
+    "Alpine": "ghcr.io/parkervcp/yolks:alpine",
+    "Debian": "ghcr.io/parkervcp/yolks:debian"
+  },
+  "file_denylist": [],
+  "startup": "echo started && sleep infinity",
+  "config": {
+    "files": "{}",
+    "startup": "{\"done\": \"started\"}",
+    "logs": "{}",
+    "stop": "^C"
+  },
+  "scripts": {
+    "installation": {
+      "script": "#!/bin/ash\necho installed",
+      "container": "ghcr.io/parkervcp/installers:alpine",
+      "entrypoint": "ash"
+    }
+  },
+  "variables": [
+    {
+      "name": "Message",
+      "description": "Line to print.",
+      "env_variable": "MESSAGE",
+      "default_value": "hello",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "required|string|max:64",
+      "field_type": "text"
+    },
+    {
+      "name": "Count",
+      "description": "How many lines.",
+      "env_variable": "COUNT",
+      "default_value": "1",
+      "user_viewable": true,
+      "user_editable": false,
+      "rules": "required|integer",
+      "field_type": "text"
+    }
+  ]
+}

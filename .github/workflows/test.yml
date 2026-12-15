@@ -1,0 +1,32 @@
+# Builds the provider, runs the tests against the fake panel, and checks that
+# docs/ matches the schema, templates/ and examples/.
+name: Tests
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: 'go.mod'
+          cache: true
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_wrapper: false
+      - run: make build lint test
+      - run: make generate
+      - name: Check that docs/ is up to date
+        run: |
+          git diff --compact-summary --exit-code || \
+            (echo; echo "Run 'make generate' and commit the result."; exit 1)

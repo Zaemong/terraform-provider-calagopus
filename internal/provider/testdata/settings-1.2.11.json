@@ -1,0 +1,181 @@
+{
+  "storage_driver": {
+    "type": "filesystem",
+    "path": "/var/lib/calagopus"
+  },
+  "mail_mode": {
+    "type": "none"
+  },
+  "captcha_provider": {
+    "type": "none"
+  },
+  "app": {
+    "name": "Calagopus",
+    "icon": "/icon.svg",
+    "icon_light": null,
+    "banner": null,
+    "banner_light": null,
+    "url": "http://localhost:8000",
+    "additional_urls": [],
+    "language": "en",
+    "two_factor_requirement": "none",
+    "email_two_factor_enabled": false,
+    "two_factor_accepted_methods": [
+      "totp",
+      "security_key"
+    ],
+    "email_verification_required": false,
+    "session_cookie": "calagopus_session",
+    "session_duration_seconds": 604800,
+    "telemetry_enabled": true,
+    "registration_enabled": true,
+    "password_login_enabled": true
+  },
+  "metadata": {
+    "description": null,
+    "theme_color": "#6c5ce7",
+    "og_image": null,
+    "twitter_card": "summary_large_image",
+    "indexable": true,
+    "pwa_enabled": true,
+    "pwa_name": null,
+    "pwa_short_name": null,
+    "pwa_display": "standalone",
+    "pwa_background_color": "#222222",
+    "pwa_icons": [],
+    "pwa_screenshots": [],
+    "pwa_shortcuts": [],
+    "pwa_categories": []
+  },
+  "webauthn": {
+    "enabled": true,
+    "allow_discoverable": true,
+    "rp_id": "localhost",
+    "rp_origin": "http://localhost",
+    "authentication_timeout_seconds": 300,
+    "registration_timeout_seconds": 300
+  },
+  "server": {
+    "max_file_manager_view_size": 10485760,
+    "max_file_manager_content_search_size": 5242880,
+    "max_file_manager_search_results": 100,
+    "max_subuser_count": 25,
+    "max_schedule_step_count": 50,
+    "max_backup_group_count": 10,
+    "max_firewall_rule_count": 100,
+    "max_firewall_rule_source_count": 50,
+    "max_tunnel_connection_count": 25,
+    "max_tunnel_port_count": 10,
+    "max_database_instance_database_count": 10,
+    "max_database_instance_user_count": 10,
+    "allow_overwriting_custom_docker_image": true,
+    "allow_viewing_installation_logs": true,
+    "allow_acknowledging_installation_failure": true,
+    "allow_viewing_transfer_progress": true,
+    "trash": {
+      "retention": 604800,
+      "usage_threshold": 90
+    },
+    "allow_changing_trash_settings": true,
+    "container_prelude": "container@calagopus~"
+  },
+  "user": {
+    "max_server_group_count": 25,
+    "max_api_key_count": 50,
+    "max_command_snippet_count": 100,
+    "max_security_key_count": 50,
+    "max_ssh_key_count": 50,
+    "max_settings_count": 512,
+    "max_settings_value_bytes": 16384,
+    "allow_changing_language": true,
+    "allow_changing_avatar": true,
+    "route_order": null
+  },
+  "activity": {
+    "admin_log_retention_days": 180,
+    "admin_log_retention_count": null,
+    "user_log_retention_days": 180,
+    "user_log_retention_count": null,
+    "server_log_retention_days": 90,
+    "server_log_retention_count": null,
+    "server_log_admin_activity": true,
+    "server_log_schedule_activity": true,
+    "server_hide_activity_ips": "none"
+  },
+  "ratelimits": {
+    "auth_register": {
+      "hits": 10,
+      "window_seconds": 3600
+    },
+    "auth_login": {
+      "hits": 20,
+      "window_seconds": 300
+    },
+    "auth_login_checkpoint": {
+      "hits": 10,
+      "window_seconds": 300
+    },
+    "auth_login_checkpoint_email": {
+      "hits": 5,
+      "window_seconds": 900
+    },
+    "auth_login_security_key": {
+      "hits": 10,
+      "window_seconds": 300
+    },
+    "auth_password_forgot": {
+      "hits": 10,
+      "window_seconds": 3600
+    },
+    "auth_password_reset": {
+      "hits": 10,
+      "window_seconds": 300
+    },
+    "auth_email_verification": {
+      "hits": 10,
+      "window_seconds": 3600
+    },
+    "client": {
+      "hits": 360,
+      "window_seconds": 30
+    },
+    "client_account_email_resend_verification": {
+      "hits": 10,
+      "window_seconds": 3600
+    },
+    "client_servers_backups_create": {
+      "hits": 4,
+      "window_seconds": 300
+    },
+    "client_servers_files_pull": {
+      "hits": 5,
+      "window_seconds": 60
+    },
+    "client_servers_files_pull_query": {
+      "hits": 10,
+      "window_seconds": 60
+    },
+    "client_servers_subusers_create": {
+      "hits": 10,
+      "window_seconds": 3600
+    },
+    "remote": {
+      "hits": 720,
+      "window_seconds": 30
+    },
+    "remote_sftp_auth": {
+      "hits": 60,
+      "window_seconds": 30
+    },
+    "remote_enroll": {
+      "hits": 10,
+      "window_seconds": 60
+    },
+    "exempt_ips": [],
+    "exempt_api_keys": []
+  },
+  "updates": {
+    "wings_release_token": null,
+    "db_agent_release_token": null
+  }
+}

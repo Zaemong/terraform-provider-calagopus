@@ -1,0 +1,36 @@
+# Throwaway Calagopus panel for acceptance tests. Do not use it for anything else.
+# Start it with testenv/up.sh and remove it with `docker compose -f testenv/compose.yml down -v`.
+#
+# Based on compose.minimal.yml at the panel's release-1.2.11 tag.
+name: calagopus-tf-acc
+
+services:
+  web:
+    image: docker.io/calagopus/panel:1.2.11
+    environment:
+      - DATABASE_URL=postgresql://panel:panel@db/panel
+      - DATABASE_MIGRATE=true
+      - PORT=8000
+      - APP_DEBUG=false
+      - APP_PRIMARY=true
+      # A fixed key is fine here: the panel and its data are thrown away after the tests.
+      - APP_ENCRYPTION_KEY=tf-acc-throwaway-key
+      - APP_USE_DECRYPTION_CACHE=true
+      - APP_USE_INTERNAL_CACHE=true
+    ports:
+      - 127.0.0.1:18000:8000
+    depends_on:
+      - db
+
+  db:
+    image: docker.io/calagopus/pgautoupgrade:18-alpine
+    environment:
+      - POSTGRES_USER=panel
+      - POSTGRES_PASSWORD=panel
+      - POSTGRES_DB=panel
+      - PGDATA=/data
+    volumes:
+      - db:/data
+
+volumes:
+  db:

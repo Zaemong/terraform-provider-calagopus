@@ -1,0 +1,90 @@
+---
+page_title: "Provider: Calagopus"
+description: |-
+  The Calagopus provider manages the admin settings and resources of a Calagopus panel.
+---
+
+# Calagopus Provider
+
+The Calagopus provider manages the admin settings and resources of a
+[Calagopus](https://calagopus.com) panel through its HTTP API: locations,
+nodes, nests and eggs, servers, users and roles, backups, OAuth providers,
+database hosts, mounts and the panel settings. It targets the API of panel
+1.2.11.
+
+The provider only changes the configuration of the panel. It does not run
+operations such as starting backups or controlling servers.
+
+Use the navigation to the left to read about the available resources.
+
+## Terraform version
+
+The resources that take secrets in write-only attributes, such as
+`calagopus_user` and `calagopus_backup_configuration`, need Terraform 1.11 or
+later. The ephemeral resources `calagopus_node_token` and
+`calagopus_node_configuration` need Terraform 1.10 or later.
+
+## Example Usage
+
+{{ tffile "examples/provider/provider.tf" }}
+
+## Authentication
+
+The provider uses an API key for most requests. Some changes need an
+administrator session instead, because the panel refuses them for every API
+key, even one that belongs to an administrator.
+
+### API key
+
+Create an API key in the panel and give it the admin permissions of the
+resources you manage, such as `locations.*` for `calagopus_location`. Pass it
+in `api_key` or the `CALAGOPUS_API_KEY` environment variable, with the panel
+URL in `url` or `CALAGOPUS_URL`:
+
+```shell
+export CALAGOPUS_URL="https://panel.example.com"
+export CALAGOPUS_API_KEY="..."
+```
+
+Some resources need more than their own permissions:
+
+* `calagopus_role` can only grant permissions that the API key itself has.
+* `calagopus_settings` needs `settings.read` and `settings.update`.
+* Changing the `url` of a `calagopus_node` needs `nodes.read-token` as well
+  as `nodes.update`.
+
+### Administrator session
+
+The panel allows these changes only to an administrator signed in with a
+session:
+
+* everything in `calagopus_session_settings`
+* in `calagopus_user`, setting `admin` or `role_uuid`, changing the email or
+  password of a user, and changing an administrator
+* in `calagopus_oauth_provider`, turning on `login_bypass_two_factor` or
+  `api_linkable`, and changing how the provider identifies users, such as
+  `client_id`, the URLs, `scopes` and `identifier_path`
+
+To make them, pass the `username` and `password` of an administrator. When the
+user has two-factor authentication, also pass its base32 TOTP secret in
+`totp_secret`, and the provider computes the codes. The environment variables
+are `CALAGOPUS_USERNAME`, `CALAGOPUS_PASSWORD` and `CALAGOPUS_TOTP_SECRET`.
+Create an administrator that only Terraform uses.
+
+When the provider also has an API key, it reads with the API key and logs in
+only for the changes above. A TOTP code can be used once, so a second login
+soon after the first may wait up to 30 seconds for the next code.
+
+~> The provider cannot log in when the panel asks for a captcha or when
+password login is turned off. The panel asks for a captcha at every password
+login once any captcha is configured, so turn the captcha off while you apply
+these changes.
+
+## Panel settings
+
+`calagopus_settings` and `calagopus_session_settings` manage only the
+attributes you set. The provider does not send or compare the others, and the
+panel keeps their values. Destroying either resource leaves the settings as
+they are.
+
+{{ .SchemaMarkdown | trimspace }}
